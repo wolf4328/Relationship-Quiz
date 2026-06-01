@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💋 原來你喜歡這種感覺…</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@200;300;400;500&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f7f2ef;--card:#fffcfa;
+  --border:rgba(160,100,110,0.14);--border-h:rgba(160,100,110,0.3);
+  --mauve:#9c6b78;--mauve2:#c4909e;--mauve-lt:#e8d0d5;--blush:#f2e2e6;
+  --text:#2e1f26;--muted:#7a5a62;--faint:#c4a8ae;--gold:#b08050;
+  --sel-bg:rgba(180,120,130,0.08);--sel-bd:rgba(180,120,130,0.45);
+  --tag-bg:rgba(156,107,120,0.1);
+}
+body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-serif;min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");pointer-events:none;z-index:0}
+.shape{position:fixed;border-radius:50%;pointer-events:none;z-index:0;opacity:0.55}
+.s1{width:600px;height:600px;background:radial-gradient(circle,#f0d8dd 0%,transparent 70%);top:-200px;right:-200px}
+.s2{width:400px;height:400px;background:radial-gradient(circle,#e8ddf5 0%,transparent 70%);bottom:-100px;left:-150px}
+.s3{width:300px;height:300px;background:radial-gradient(circle,#fde8d8 0%,transparent 70%);top:40%;left:60%}
+.wrap{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:0 28px 100px}
+
+/* INTRO */
+#intro{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:80px 0}
+.eyebrow{font-size:10px;letter-spacing:0.32em;color:var(--gold);text-transform:uppercase;margin-bottom:24px;display:flex;align-items:center;gap:10px}
+.eyebrow::after{content:'';flex:0 0 28px;height:1px;background:var(--faint)}
+.big-em{font-size:28px;margin-bottom:18px;display:block}
+h1{font-family:'Noto Serif TC',serif;font-weight:200;font-size:clamp(28px,5vw,46px);line-height:1.45;color:var(--text);margin-bottom:10px;letter-spacing:.02em}
+h1 em{font-style:normal;color:var(--mauve);font-weight:300}
+.sub{font-family:'Noto Serif TC',serif;font-size:13px;font-weight:300;color:var(--faint);letter-spacing:.12em;margin-bottom:36px}
+.rule{width:1px;height:48px;background:linear-gradient(to bottom,transparent,var(--faint),transparent);margin:0 0 32px}
+.desc{font-size:14px;line-height:2.2;color:var(--muted);font-weight:300;margin-bottom:48px;border-left:1px solid var(--mauve-lt);padding-left:20px}
+.desc p{margin-bottom:6px}
+.btn-go{display:inline-flex;align-items:center;gap:14px;padding:15px 36px;background:var(--mauve);border:none;border-radius:50px;color:#fff;font-family:'Noto Sans TC',sans-serif;font-size:13px;letter-spacing:.12em;cursor:pointer;transition:all .3s;box-shadow:0 4px 24px rgba(156,107,120,0.25)}
+.btn-go:hover{background:var(--mauve2);box-shadow:0 6px 32px rgba(156,107,120,0.35);transform:translateY(-1px)}
+.btn-go svg{transition:transform .3s}
+.btn-go:hover svg{transform:translateX(4px)}
+
+/* QUIZ */
+#quiz{display:none;padding:60px 0}
+.prog-row{display:flex;align-items:center;gap:16px;margin-bottom:48px}
+.prog-bar{flex:1;height:1px;background:var(--mauve-lt);border-radius:1px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--mauve-lt),var(--mauve));border-radius:1px;transition:width .55s cubic-bezier(.4,0,.2,1)}
+.prog-lbl{font-size:11px;color:var(--faint);letter-spacing:.08em;white-space:nowrap}
+.qblock{animation:fadeup .5s ease both}
+@keyframes fadeup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.qno{font-size:10px;letter-spacing:.25em;color:var(--faint);text-transform:uppercase;margin-bottom:16px}
+.qtxt{font-family:'Noto Serif TC',serif;font-weight:300;font-size:clamp(17px,2.5vw,22px);line-height:1.8;color:var(--text);margin-bottom:36px;letter-spacing:.02em}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:16px;padding:18px 20px;background:var(--card);border:1px solid var(--border);border-radius:14px;cursor:pointer;transition:all .25s;box-shadow:0 1px 4px rgba(160,100,110,0.04)}
+.opt:hover{border-color:var(--border-h);box-shadow:0 2px 12px rgba(160,100,110,0.1);transform:translateY(-1px)}
+.opt.sel{border-color:var(--sel-bd);background:var(--sel-bg);box-shadow:0 2px 16px rgba(160,100,110,0.12)}
+.opt-l{width:28px;height:28px;border-radius:50%;border:1px solid var(--border-h);display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:.04em;color:var(--faint);flex-shrink:0;margin-top:2px;transition:all .25s;font-family:'Noto Serif TC',serif}
+.opt.sel .opt-l{background:var(--mauve);border-color:var(--mauve);color:#fff}
+.opt-main{display:flex;flex-direction:column;gap:4px}
+.opt-t{font-size:14px;line-height:1.6;color:var(--muted);transition:color .25s;font-weight:500}
+.opt-sub{font-size:12px;line-height:1.6;color:var(--faint);transition:color .25s;font-weight:300}
+.opt:hover .opt-t,.opt.sel .opt-t{color:var(--text)}
+.opt:hover .opt-sub,.opt.sel .opt-sub{color:var(--muted)}
+.btn-nxt{margin-top:36px;display:inline-flex;align-items:center;gap:10px;padding:13px 28px;background:transparent;border:1px solid var(--border-h);border-radius:50px;color:var(--faint);font-family:'Noto Sans TC',sans-serif;font-size:13px;letter-spacing:.06em;cursor:pointer;transition:all .3s;opacity:.4;pointer-events:none}
+.btn-nxt.on{opacity:1;pointer-events:all;color:var(--mauve);border-color:var(--mauve)}
+.btn-nxt.on:hover{background:var(--blush);color:var(--text)}
+
+/* RESULT */
+#result{display:none;padding:60px 0;animation:fadeup .6s ease both}
+.res-eyebrow{font-size:10px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.res-eyebrow::after{content:'';flex:0 0 28px;height:1px;background:var(--faint)}
+.res-emoji{font-size:28px;margin-bottom:14px;display:block}
+.res-type{font-family:'Noto Serif TC',serif;font-weight:300;font-size:clamp(26px,4vw,38px);color:var(--text);margin-bottom:20px;letter-spacing:.04em}
+.res-type span{color:var(--mauve)}
+.res-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+.res-tag{padding:5px 16px;background:var(--tag-bg);border:1px solid var(--border);border-radius:20px;font-size:11px;color:var(--mauve);letter-spacing:.06em;font-family:'Noto Serif TC',serif}
+.res-rule{width:100%;height:1px;background:var(--border);margin-bottom:28px}
+.res-body{font-size:15px;line-height:2.2;color:var(--muted);margin-bottom:16px;font-weight:300;font-family:'Noto Serif TC',serif}
+.res-body p{margin-bottom:10px}
+.hearts{display:flex;gap:4px;margin-bottom:40px;font-size:16px}
+.match-card{background:var(--card);border:1px solid var(--border-h);border-radius:18px;padding:28px;margin-bottom:48px;position:relative;overflow:hidden;box-shadow:0 2px 20px rgba(160,100,110,0.07)}
+.match-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--mauve-lt),var(--mauve),var(--mauve-lt))}
+.match-lbl{font-size:10px;letter-spacing:.28em;color:var(--gold);text-transform:uppercase;margin-bottom:14px}
+.match-pair{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.match-you,.match-them{font-family:'Noto Serif TC',serif;font-size:15px;color:var(--mauve);font-weight:300;letter-spacing:.04em}
+.match-x{font-size:14px;color:var(--faint)}
+.match-name{font-family:'Noto Serif TC',serif;font-size:20px;font-weight:300;color:var(--text);margin-bottom:14px;letter-spacing:.04em}
+.match-why{font-size:13px;line-height:2;color:var(--muted);font-weight:300}
+.btn-retry{display:inline-flex;align-items:center;gap:10px;padding:13px 28px;background:transparent;border:1px solid var(--border-h);border-radius:50px;color:var(--muted);font-family:'Noto Sans TC',sans-serif;font-size:13px;letter-spacing:.06em;cursor:pointer;transition:all .3s}
+.btn-retry:hover{background:var(--blush);color:var(--mauve);border-color:var(--mauve)}
+
+/* sending toast */
+.toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);background:var(--mauve);color:#fff;padding:10px 24px;border-radius:50px;font-size:13px;opacity:0;transition:opacity .4s;pointer-events:none;z-index:99}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="shape s1"></div><div class="shape s2"></div><div class="shape s3"></div>
+<div class="toast" id="toast">資料已送出 ✓</div>
+<div class="wrap">
+
+<section id="intro">
+  <p class="eyebrow">感覺測驗</p>
+  <span class="big-em">💋</span>
+  <h1>原來你喜歡<br><em>這種感覺</em>…</h1>
+  <p class="sub">測出你在親密關係中最真實的渴望</p>
+  <div class="rule"></div>
+  <div class="desc">
+    <p>有些人會因為一句溫柔的關心而心動，</p>
+    <p>有些人則會因為曖昧的拉扯而上癮。</p>
+    <p>你以為自己喜歡的是某個人，</p>
+    <p>其實你真正迷戀的，可能是他帶給你的某種感覺。</p>
+    <p>來測測看，什麼樣的感覺最容易讓你失去防備？</p>
+  </div>
+  <button class="btn-go" onclick="startQuiz()">
+    開始測驗
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+</section>
+
+<section id="quiz">
+  <div class="prog-row">
+    <div class="prog-bar"><div class="prog-fill" id="pfill" style="width:4%"></div></div>
+    <span class="prog-lbl" id="ptxt">1 / 10</span>
+  </div>
+  <div class="qblock" id="qblock"></div>
+</section>
+
+<section id="result">
+  <p class="res-eyebrow">你的測驗結果</p>
+  <span class="res-emoji" id="remoji"></span>
+  <div class="res-type" id="rtype"></div>
+  <div class="res-tags" id="rtags"></div>
+  <div class="res-rule"></div>
+  <div class="res-body" id="rbody"></div>
+  <div class="hearts">❤️❤️❤️❤️❤️</div>
+  <div class="match-card">
+    <p class="match-lbl">💞 你最搭的對象</p>
+    <div class="match-pair">
+      <span class="match-you" id="myou"></span>
+      <span class="match-x">×</span>
+      <span class="match-them" id="mthem"></span>
+    </div>
+    <div class="match-name" id="mname"></div>
+    <div class="match-why" id="mwhy"></div>
+  </div>
+  <button class="btn-retry" onclick="resetQuiz()">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+      <path d="M2 7a5 5 0 1 0 1-3M2 2v3h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    再測一次
+  </button>
+</section>
+
+</div>
+<script>
+const FORMSPREE = 'https://formspree.io/f/mlgvynbd';
+
+const RESULTS={
+  A:{emoji:'🌹',type:'被偏愛型',keys:['專屬感','偏心','被放在第一位'],
+    body:'真正讓你心動的，從來不是多轟轟烈烈的告白。而是對方在人群裡下意識看向你，記得你的喜好，願意為你破例。你最享受的，是那種被偷偷偏愛的感覺。當你發現自己是某個人的例外時，你很容易徹底淪陷。',
+    matchType:'被依賴型',matchEmoji:'🌙',
+    why:'你渴望成為某個人的例外，他需要一個值得依靠的人。你給他專屬的溫柔，他把最真實的一面只交給你。剛好是彼此缺的那一塊。'},
+  B:{emoji:'🔥',type:'被征服型',keys:['魅力','自信','主導感'],
+    body:'你容易被有想法的人吸引。當對方展現出明確的態度與自信，你會不自覺產生好奇。你欣賞有主見的人，也享受那種被帶著前進的感覺。真正讓你上癮的，不是甜言蜜語，而是無法忽視的吸引力。',
+    matchType:'被崇拜型',matchEmoji:'🎭',
+    why:'你被他的強勢與魅力折服，他最需要的正是一個真心欣賞他的人。你的欣賞讓他更有力量，他的主導感讓你心甘情願跟著走。'},
+  C:{emoji:'😈',type:'被挑逗型',keys:['曖昧','拉扯','神秘感'],
+    body:'太直接的人，反而容易讓你失去興趣。你享受的是猜測、試探、若即若離的曖昧氛圍。一句有點意思的玩笑，一個意味深長的眼神，都可能讓你反覆回想。對你來說，最迷人的不是答案，而是過程。',
+    matchType:'被吸引型',matchEmoji:'✨',
+    why:'你喜歡讓人猜，他喜歡被那種說不清楚的感覺勾住。你永遠給他新鮮感，他永遠為你心跳加速。兩個人在一起，永遠不會無聊。'},
+  D:{emoji:'🥺',type:'被照顧型',keys:['溫柔','陪伴','安心感'],
+    body:'你其實比想像中更容易被溫柔打動。對方記得你隨口提過的小事、在你累的時候關心你、在你低潮時陪著你。這些看似普通的細節，才是最能擊中你的地方。你最享受的，是被放在心上的感覺。',
+    matchType:'被依賴型',matchEmoji:'🌙',
+    why:'你擅長給出溫柔，他需要一個能讓他放心依靠的人。你付出照顧，他給你信任與需要感。兩個人都在對方身上找到了最踏實的安全感。'},
+  E:{emoji:'⚡',type:'被理解型',keys:['共鳴','默契','靈魂契合'],
+    body:'你很少真正對人敞開心房。所以一旦遇到能讀懂你的人，你會格外珍惜。你不需要對方時時刻刻陪著你，但你希望他能懂你的情緒。比起浪漫驚喜，你更容易被一句「我知道你在想什麼」瞬間擊沉。',
+    matchType:'被理解型',matchEmoji:'⚡',
+    why:'兩個都需要被懂的人在一起，反而最容易真正懂對方。你們不需要解釋，不需要表演，只要靜靜地存在，就已經是彼此最需要的陪伴。'},
+  F:{emoji:'🎭',type:'被崇拜型',keys:['欣賞','認可','成就感'],
+    body:'你喜歡的未必是被照顧，而是被看見。當對方真心欣賞你的優點，認可你的努力，你會產生強烈好感。你享受那種被重視、被肯定、被認為無可取代的感覺。',
+    matchType:'被征服型',matchEmoji:'🔥',
+    why:'他需要一個能感受到他魅力的人，你需要一個讓你由衷欽佩的對象。你真心的欣賞是他最大的動力，他強大的存在感是你最想靠近的光。'},
+  G:{emoji:'🌙',type:'被依賴型',keys:['需要感','信任感','責任感'],
+    body:'你很容易因為被需要而產生感情。當有人願意向你傾訴、依靠你、信任你時，你的保護慾會被激發。你享受的不是掌控，而是那種「對方願意把真實的一面交給你」的感覺。',
+    matchType:'被偏愛型',matchEmoji:'🌹',
+    why:'他把你當成最特別的例外，你把他當成值得守護的人。你的保護讓他感受到專屬的偏愛，他對你的依賴讓你覺得自己無可取代。'},
+  H:{emoji:'✨',type:'被吸引型',keys:['新鮮感','魅力','心跳加速'],
+    body:'你是標準的感覺派。有時候連你自己都說不出原因。可能是一個笑容、一句話、某種氣質，就足以讓你心動。你享受的是怦然心動的瞬間，也總是追尋那種讓人眼睛發亮的感覺。',
+    matchType:'被挑逗型',matchEmoji:'😈',
+    why:'他給你永遠猜不透的神秘感，你給他源源不絕的新鮮心跳。兩個人都活在感覺裡，在一起的每一天都像第一次心動。'}
+};
+
+const QS=[
+  {q:'你喜歡一個人的時候，最期待的是？',opts:[
+    {l:'A',t:'被他特別對待',sub:'他為你破例，只對你不一樣',s:'A'},
+    {l:'B',t:'感受到無法抗拒的吸引力',sub:'他的氣場讓你完全無法忽視',s:'B'},
+    {l:'C',t:'說不清楚的曖昧感',sub:'猜不透，卻又停不下來',s:'C'},
+    {l:'D',t:'被溫柔照顧',sub:'他總是剛好出現在你需要的時候',s:'D'}
+  ]},
+  {q:'對方做哪件事，最容易讓你心動？',opts:[
+    {l:'A',t:'只注意到你一個人',sub:'人群裡第一個發現你情緒變化的人',s:'A'},
+    {l:'B',t:'態度強勢有主見',sub:'說話不拖泥帶水，讓人信服',s:'B'},
+    {l:'C',t:'傳了一則意義不明的訊息',sub:'讓你反覆看、反覆猜',s:'C'},
+    {l:'D',t:'記得你說過的每一件小事',sub:'三週前隨口提的，他還記著',s:'E'}
+  ]},
+  {q:'讓你最難忘記一個人的，通常是？',opts:[
+    {l:'A',t:'他說「你跟別人不一樣」',sub:'那句話你記了很久',s:'A'},
+    {l:'B',t:'他整個人的存在感',sub:'那種氣場，讓你一直想靠近',s:'B'},
+    {l:'C',t:'你永遠猜不透他',sub:'越難懂，越想靠近',s:'C'},
+    {l:'D',t:'他在你最狼狽時沒有離開',sub:'那個瞬間你記了很久',s:'D'}
+  ]},
+  {q:'你在關係裡最享受哪種瞬間？',opts:[
+    {l:'A',t:'發現他為你破了規則',sub:'那件事他只對你做',s:'A'},
+    {l:'B',t:'被他搞得心跳加速',sub:'一個眼神或動作就夠了',s:'B'},
+    {l:'C',t:'他讓你不知道怎麼接話',sub:'那種被挑釁的感覺很上頭',s:'C'},
+    {l:'D',t:'什麼都不說，他就陪著你',sub:'不需要解釋，他就是在',s:'E'}
+  ]},
+  {q:'哪種感覺最容易讓你對一個人上癮？',opts:[
+    {l:'A',t:'覺得自己是他心裡最特別的',sub:'那種被偏愛的獨佔感',s:'A'},
+    {l:'B',t:'跟他在一起想變更好',sub:'他的存在本身就是動力',s:'F'},
+    {l:'C',t:'永遠不確定他對你的感覺',sub:'那種不安定感讓你著迷',s:'C'},
+    {l:'D',t:'在他面前脆弱也沒關係',sub:'不需要撐著，可以放鬆',s:'G'}
+  ]},
+  {q:'如果對方說了一句話讓你最心動，會是？',opts:[
+    {l:'A',t:'「我只有對你這樣。」',sub:'那句話讓你覺得自己是例外',s:'A'},
+    {l:'B',t:'「跟我走，你不會後悔的。」',sub:'強勢又篤定，讓你想跟著走',s:'B'},
+    {l:'C',t:'「你以為我不知道你在想什麼？」',sub:'被看穿又被挑釁的感覺',s:'C'},
+    {l:'D',t:'「你今天很累，先休息，我在。」',sub:'不需要開口，他就懂了',s:'D'}
+  ]},
+  {q:'你失去興趣，最常是因為什麼？',opts:[
+    {l:'A',t:'發現自己只是他對誰都這樣',sub:'原來沒有那麼特別',s:'F'},
+    {l:'B',t:'感受不到任何吸引力',sub:'平淡讓你提不起勁',s:'H'},
+    {l:'C',t:'他把一切都說得太清楚',sub:'沒有空間想像，反而無聊',s:'C'},
+    {l:'D',t:'他的關心讓你覺得是在應付',sub:'走過場的溫柔比冷漠更傷',s:'D'}
+  ]},
+  {q:'你覺得最浪漫的事是？',opts:[
+    {l:'A',t:'他的眼神在人群中只找你',sub:'所有人裡，他只看你',s:'A'},
+    {l:'B',t:'被一個有魅力的人主動靠近',sub:'那種被選中的感覺',s:'B'},
+    {l:'C',t:'深夜一則讓你猜很久的訊息',sub:'意義不明，卻讓你反覆回味',s:'C'},
+    {l:'D',t:'生病時有人把一切都準備好',sub:'不需要開口，他就做了',s:'D'}
+  ]},
+  {q:'在感情裡，你最需要對方給你的是？',opts:[
+    {l:'A',t:'讓你覺得自己是他的例外',sub:'被偏心、被特別對待的感覺',s:'A'},
+    {l:'B',t:'讓你覺得一直有新鮮感',sub:'跟他在一起不會無聊',s:'H'},
+    {l:'C',t:'保持一點神秘感',sub:'讓你永遠有靠近的慾望',s:'C'},
+    {l:'D',t:'在他面前可以完全放鬆',sub:'不需要表演，就是自己',s:'E'}
+  ]},
+  {q:'測驗快結束了，你腦海裡浮現的那個人，你最想對他說？',opts:[
+    {l:'A',t:'「你知道我有多喜歡被你偏心嗎？」',sub:'那種被偷偷偏愛的感覺讓你上癮',s:'A'},
+    {l:'B',t:'「你身上有種讓我無法抗拒的東西。」',sub:'說不清楚，但就是被吸住了',s:'B'},
+    {l:'C',t:'「讓我猜你喜不喜歡我，猜一輩子。」',sub:'那種不確定感反而讓你著迷',s:'C'},
+    {l:'D',t:'「謝謝你每次都剛好出現。」',sub:'那些細節，你都記著',s:'D'}
+  ]}
+];
+
+let cur=0, scores={A:0,B:0,C:0,D:0,E:0,F:0,G:0,H:0}, picked=false;
+let answers=[];
+
+function startQuiz(){
+  document.getElementById('intro').style.display='none';
+  document.getElementById('quiz').style.display='block';
+  render();
+}
+
+function render(){
+  picked=false;
+  const q=QS[cur];
+  document.getElementById('pfill').style.width=(cur/QS.length*100+4)+'%';
+  document.getElementById('ptxt').textContent=(cur+1)+' / '+QS.length;
+  const b=document.getElementById('qblock');
+  b.innerHTML=`
+    <p class="qno">Question ${String(cur+1).padStart(2,'0')}</p>
+    <p class="qtxt">${q.q}</p>
+    <div class="opts">${q.opts.map(o=>`
+      <div class="opt" data-s="${o.s}" data-label="${o.t}" onclick="pick(this)">
+        <div class="opt-l">${o.l}</div>
+        <div class="opt-main">
+          <div class="opt-t">${o.t}</div>
+          <div class="opt-sub">${o.sub}</div>
+        </div>
+      </div>`).join('')}
+    </div>
+    <button class="btn-nxt" id="bnxt" onclick="next()">
+      ${cur<QS.length-1?'下一題':'看結果'}
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>`;
+  b.style.animation='none';b.offsetHeight;b.style.animation='fadeup .45s ease both';
+}
+
+function pick(el){
+  document.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
+  el.classList.add('sel');
+  document.getElementById('bnxt').classList.add('on');
+  picked=true;
+}
+
+function next(){
+  if(!picked)return;
+  const sel=document.querySelector('.opt.sel');
+  scores[sel.dataset.s]++;
+  answers.push({
+    question: QS[cur].q,
+    answer: sel.dataset.label
+  });
+  cur++;
+  if(cur>=QS.length) showResult();
+  else render();
+}
+
+function showResult(){
+  document.getElementById('quiz').style.display='none';
+  document.getElementById('result').style.display='block';
+  const top=Object.entries(scores).sort((a,b)=>b[1]-a[1])[0][0];
+  const r=RESULTS[top];
+  document.getElementById('remoji').textContent=r.emoji;
+  document.getElementById('rtype').innerHTML=`<span>${r.type}</span>`;
+  document.getElementById('rtags').innerHTML=r.keys.map(k=>`<span class="res-tag">${k}</span>`).join('');
+  document.getElementById('rbody').innerHTML=r.body.split('。').filter(Boolean).map(s=>`<p>${s}。</p>`).join('');
+  document.getElementById('myou').textContent=r.type;
+  document.getElementById('mthem').textContent=r.matchType+' '+r.matchEmoji;
+  document.getElementById('mname').textContent=r.matchType;
+  document.getElementById('mwhy').textContent=r.why;
+
+  // 送資料到 Formspree
+  const payload = { result: r.type };
+  answers.forEach((a,i)=>{ payload['Q'+(i+1)]=a.answer; });
+  fetch(FORMSPREE,{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify(payload)
+  }).then(()=>showToast()).catch(()=>{});
+}
+
+function showToast(){
+  const t=document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+function resetQuiz(){
+  cur=0;scores={A:0,B:0,C:0,D:0,E:0,F:0,G:0,H:0};picked=false;answers=[];
+  document.getElementById('result').style.display='none';
+  document.getElementById('quiz').style.display='block';
+  render();
+}
+</script>
+</body>
+</html>
